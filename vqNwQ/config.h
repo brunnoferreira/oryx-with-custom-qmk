@@ -12,6 +12,7 @@
 #define SERIAL_NUMBER "vqNwQ/JarPq7"
 #define LAYER_STATE_16BIT
 #define COMBO_COUNT 11
+#define COMBO_SHOULD_TRIGGER
 #define HCS(report) host_consumer_send(record->event.pressed ? report : 0); return false
 
 #define TAPPING_TERM_PER_KEY

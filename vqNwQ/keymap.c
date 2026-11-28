@@ -115,7 +115,7 @@ const uint16_t PROGMEM combo4[] = { KC_LCBR, KC_RCBR, COMBO_END};
 const uint16_t PROGMEM combo5[] = { KC_H, KC_G, COMBO_END};
 const uint16_t PROGMEM combo6[] = { MT(MOD_LGUI, KC_D), MT(MOD_RGUI, KC_K), COMBO_END};
 const uint16_t PROGMEM combo7[] = { KC_H, MT(MOD_RSFT, KC_J), COMBO_END};
-const uint16_t PROGMEM combo8[] = { KC_B, KC_N, COMBO_END};
+const uint16_t PROGMEM combo8[] = { LT(4, KC_SPACE), KC_BSPC, COMBO_END};
 const uint16_t PROGMEM combo9[] = { MT(MOD_LGUI, KC_D), MT(MOD_LSFT, KC_F), MT(MOD_RSFT, KC_J), COMBO_END};
 const uint16_t PROGMEM combo10[] = { MT(MOD_RSFT, KC_J), MT(MOD_RGUI, KC_K), MT(MOD_LSFT, KC_F), COMBO_END};
 
@@ -781,4 +781,18 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
       return false;
   }
   return true;
+}
+
+// Clipboard and VMdD Snips share the same keys (Space + Backspace).
+// Clipboard fires everywhere except layer 3; VMdD Snips fires only on layer 3.
+// Matched by output keycode rather than combo index, so reordering combos in
+// Oryx doesn't break this (update ST_MACRO_7 if the VMdD macro is renumbered).
+bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
+    switch (combo->keycode) {
+        case RGUI(RSFT(KC_V)): // Clipboard
+            return !IS_LAYER_ON(3);
+        case ST_MACRO_7: // VMdD Snips
+            return IS_LAYER_ON(3);
+    }
+    return true;
 }
