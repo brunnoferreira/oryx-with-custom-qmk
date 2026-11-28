@@ -9,7 +9,7 @@
 #define NO_AUTO_SHIFT_TAB
 #define NO_AUTO_SHIFT_ALPHA
 #define CAPS_LOCK_STATUS
-#define SERIAL_NUMBER "vqNwQ/x9W6Po"
+#define SERIAL_NUMBER "vqNwQ/Ma0vB4"
 #define LAYER_STATE_16BIT
 #define COMBO_COUNT 12
 #define HCS(report) host_consumer_send(record->event.pressed ? report : 0); return false
