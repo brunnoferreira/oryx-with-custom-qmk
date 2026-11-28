@@ -18,6 +18,7 @@ enum custom_keycodes {
   ST_MACRO_5,
   ST_MACRO_6,
   ST_MACRO_7,
+  ST_MACRO_8,
   MAC_LOCK,
 };
 
@@ -37,15 +38,15 @@ enum tap_dance_codes {
   DANCE_10,
 };
 
-#define DUAL_FUNC_0 LT(2, KC_1)
-#define DUAL_FUNC_1 LT(15, KC_T)
-#define DUAL_FUNC_2 LT(7, KC_F19)
-#define DUAL_FUNC_3 LT(15, KC_F18)
-#define DUAL_FUNC_4 LT(1, KC_F10)
-#define DUAL_FUNC_5 LT(8, KC_D)
-#define DUAL_FUNC_6 LT(14, KC_N)
-#define DUAL_FUNC_7 LT(10, KC_Z)
-#define DUAL_FUNC_8 LT(6, KC_F1)
+#define DUAL_FUNC_0 LT(6, KC_Z)
+#define DUAL_FUNC_1 LT(5, KC_0)
+#define DUAL_FUNC_2 LT(4, KC_6)
+#define DUAL_FUNC_3 LT(9, KC_F1)
+#define DUAL_FUNC_4 LT(3, KC_9)
+#define DUAL_FUNC_5 LT(13, KC_Y)
+#define DUAL_FUNC_6 LT(3, KC_F9)
+#define DUAL_FUNC_7 LT(11, KC_5)
+#define DUAL_FUNC_8 LT(13, KC_F6)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_voyager(
@@ -107,30 +108,32 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 
-const uint16_t PROGMEM combo0[] = { KC_LEFT, KC_DOWN, KC_RIGHT, COMBO_END};
+const uint16_t PROGMEM combo0[] = { KC_H, KC_G, COMBO_END};
 const uint16_t PROGMEM combo1[] = { MT(MOD_LSFT, KC_F), MT(MOD_RSFT, KC_J), COMBO_END};
 const uint16_t PROGMEM combo2[] = { LT(2, KC_ENTER), LT(1, KC_TAB), COMBO_END};
 const uint16_t PROGMEM combo3[] = { LT(4, KC_SPACE), KC_BSPC, COMBO_END};
-const uint16_t PROGMEM combo4[] = { KC_LCBR, KC_RCBR, COMBO_END};
-const uint16_t PROGMEM combo5[] = { KC_H, KC_G, COMBO_END};
+const uint16_t PROGMEM combo4[] = { KC_BSPC, LT(4, KC_SPACE), COMBO_END};
+const uint16_t PROGMEM combo5[] = { KC_LCBR, KC_RCBR, COMBO_END};
 const uint16_t PROGMEM combo6[] = { MT(MOD_LGUI, KC_D), MT(MOD_RGUI, KC_K), COMBO_END};
 const uint16_t PROGMEM combo7[] = { KC_H, MT(MOD_RSFT, KC_J), COMBO_END};
-const uint16_t PROGMEM combo8[] = { LT(4, KC_SPACE), KC_BSPC, COMBO_END};
+const uint16_t PROGMEM combo8[] = { KC_LEFT, KC_DOWN, KC_RIGHT, COMBO_END};
 const uint16_t PROGMEM combo9[] = { MT(MOD_LGUI, KC_D), MT(MOD_LSFT, KC_F), MT(MOD_RSFT, KC_J), COMBO_END};
 const uint16_t PROGMEM combo10[] = { MT(MOD_RSFT, KC_J), MT(MOD_RGUI, KC_K), MT(MOD_LSFT, KC_F), COMBO_END};
+const uint16_t PROGMEM combo11[] = { MT(MOD_LGUI, KC_D), MT(MOD_LSFT, KC_F), MT(MOD_RSFT, KC_J), MT(MOD_RGUI, KC_K), COMBO_END};
 
 combo_t key_combos[COMBO_COUNT] = {
-    COMBO(combo0, KC_TAB),
+    COMBO(combo0, KC_CAPS),
     COMBO(combo1, CW_TOGG),
     COMBO(combo2, LCTL(KC_SPACE)),
     COMBO(combo3, RGUI(RSFT(KC_V))),
     COMBO(combo4, ST_MACRO_6),
-    COMBO(combo5, KC_CAPS),
+    COMBO(combo5, ST_MACRO_7),
     COMBO(combo6, LALT(LGUI(LCTL(LSFT(KC_SPACE))))),
     COMBO(combo7, KC_MINUS),
-    COMBO(combo8, ST_MACRO_7),
+    COMBO(combo8, KC_TAB),
     COMBO(combo9, KC_LPRN),
     COMBO(combo10, KC_RPRN),
+    COMBO(combo11, ST_MACRO_8),
 };
 
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
@@ -156,7 +159,7 @@ void keyboard_post_init_user(void) {
 }
 
 const uint8_t PROGMEM ledmap[][RGB_MATRIX_LED_COUNT][3] = {
-    [3] = { {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,161}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,161} },
+    [3] = { {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,161}, {0,0,161}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,161}, {0,0,161} },
 
 };
 
@@ -610,12 +613,17 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     break;
     case ST_MACRO_6:
     if (record->event.pressed) {
-      SEND_STRING(SS_LSFT(SS_TAP(X_9))SS_DELAY(100)  SS_LSFT(SS_TAP(X_0))SS_DELAY(100)  SS_TAP(X_SPACE)SS_DELAY(100)  SS_LSFT(SS_TAP(X_LBRC))SS_DELAY(100)  SS_LSFT(SS_TAP(X_RBRC)));
+      SEND_STRING(SS_LGUI(SS_LSFT(SS_TAP(X_V)))SS_DELAY(100)  SS_TAP(X_V)SS_DELAY(100)  SS_TAP(X_ENTER));
     }
     break;
     case ST_MACRO_7:
     if (record->event.pressed) {
-      SEND_STRING(SS_LGUI(SS_LSFT(SS_TAP(X_V)))SS_DELAY(100)  SS_TAP(X_V)SS_DELAY(100)  SS_TAP(X_ENTER));
+      SEND_STRING(SS_LSFT(SS_TAP(X_9))SS_DELAY(100)  SS_LSFT(SS_TAP(X_0))SS_DELAY(100)  SS_TAP(X_SPACE)SS_DELAY(100)  SS_LSFT(SS_TAP(X_LBRC))SS_DELAY(100)  SS_LSFT(SS_TAP(X_RBRC)));
+    }
+    break;
+    case ST_MACRO_8:
+    if (record->event.pressed) {
+      SEND_STRING(SS_LSFT(SS_TAP(X_9))SS_DELAY(100)  SS_LSFT(SS_TAP(X_0))SS_DELAY(100)  SS_TAP(X_LEFT));
     }
     break;
     case MAC_LOCK:
@@ -783,16 +791,23 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   return true;
 }
 
-// Clipboard and VMdD Snips share the same keys (Space + Backspace).
-// Clipboard fires everywhere except layer 3; VMdD Snips fires only on layer 3.
-// Matched by output keycode rather than combo index, so reordering combos in
-// Oryx doesn't break this (update ST_MACRO_7 if the VMdD macro is renumbered).
+// Clipboard and VMdD Snips share the same keys (Space + Backspace, any order).
+// Clipboard (Cmd+Shift+V) fires everywhere except layer 3; any other combo on
+// those keys (VMdD Snips) fires only on layer 3. Identified by keys + output
+// rather than combo index or macro number, so reordering in Oryx is safe.
+static bool combo_is_space_bspc(const combo_t *combo) {
+    const uint16_t *keys = combo->keys;
+    uint16_t k0 = pgm_read_word(&keys[0]);
+    if (k0 == COMBO_END) return false;
+    uint16_t k1 = pgm_read_word(&keys[1]);
+    if (k1 == COMBO_END || pgm_read_word(&keys[2]) != COMBO_END) return false;
+    return (k0 == LT(4, KC_SPACE) && k1 == KC_BSPC) || (k0 == KC_BSPC && k1 == LT(4, KC_SPACE));
+}
+
 bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
-    switch (combo->keycode) {
-        case RGUI(RSFT(KC_V)): // Clipboard
-            return !IS_LAYER_ON(3);
-        case ST_MACRO_7: // VMdD Snips
-            return IS_LAYER_ON(3);
+    if (combo_is_space_bspc(combo)) {
+        if (combo->keycode == RGUI(RSFT(KC_V))) return !IS_LAYER_ON(3); // Clipboard
+        return IS_LAYER_ON(3);                                           // VMdD Snips
     }
     return true;
 }
