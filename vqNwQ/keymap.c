@@ -17,6 +17,7 @@ enum custom_keycodes {
   ST_MACRO_4,
   ST_MACRO_5,
   ST_MACRO_6,
+  ST_MACRO_7,
   MAC_LOCK,
 };
 
@@ -36,15 +37,15 @@ enum tap_dance_codes {
   DANCE_10,
 };
 
-#define DUAL_FUNC_0 LT(12, KC_F6)
-#define DUAL_FUNC_1 LT(5, KC_F4)
-#define DUAL_FUNC_2 LT(7, KC_M)
-#define DUAL_FUNC_3 LT(15, KC_L)
-#define DUAL_FUNC_4 LT(12, KC_Q)
-#define DUAL_FUNC_5 LT(5, KC_F7)
-#define DUAL_FUNC_6 LT(1, KC_6)
-#define DUAL_FUNC_7 LT(11, KC_R)
-#define DUAL_FUNC_8 LT(3, KC_F2)
+#define DUAL_FUNC_0 LT(5, KC_F5)
+#define DUAL_FUNC_1 LT(15, KC_F13)
+#define DUAL_FUNC_2 LT(3, KC_E)
+#define DUAL_FUNC_3 LT(5, KC_4)
+#define DUAL_FUNC_4 LT(5, KC_D)
+#define DUAL_FUNC_5 LT(1, KC_D)
+#define DUAL_FUNC_6 LT(4, KC_I)
+#define DUAL_FUNC_7 LT(5, KC_X)
+#define DUAL_FUNC_8 LT(6, KC_F14)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_voyager(
@@ -52,11 +53,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_GRAVE,       KC_Q,           KC_W,           KC_E,           KC_R,           KC_T,                                           KC_Y,           KC_U,           KC_I,           KC_O,           KC_P,           KC_BSLS,        
     KC_UNDS,        MT(MOD_LCTL, KC_A),MT(MOD_LALT, KC_S),MT(MOD_LGUI, KC_D),MT(MOD_LSFT, KC_F),KC_G,                                           KC_H,           MT(MOD_RSFT, KC_J),MT(MOD_RGUI, KC_K),MT(MOD_RALT, KC_L),MT(MOD_RCTL, KC_SCLN),KC_QUOTE,       
     TD(DANCE_0),    KC_Z,           KC_X,           KC_C,           KC_V,           KC_B,                                           KC_N,           KC_M,           KC_COMMA,       KC_DOT,         KC_SLASH,       TD(DANCE_1),    
-                                                    LT(6, KC_BSPC), LT(1, KC_TAB),                                  LT(2, KC_ENTER),LT(4, KC_SPACE)
+                                                    KC_BSPC,        LT(1, KC_TAB),                                  LT(2, KC_ENTER),LT(4, KC_SPACE)
   ),
   [1] = LAYOUT_voyager(
     KC_ESCAPE,      KC_F1,          KC_F2,          KC_F3,          KC_F4,          KC_F5,                                          KC_F6,          KC_F7,          KC_F8,          KC_F9,          KC_F10,         KC_F11,         
-    KC_GRAVE,       KC_TRANSPARENT, KC_TRANSPARENT, KC_AMPR,        KC_LCBR,        KC_RCBR,                                        KC_7,           DUAL_FUNC_5,    DUAL_FUNC_6,    DUAL_FUNC_7,    KC_ASTR,        KC_F12,         
+    KC_GRAVE,       ST_MACRO_0,     KC_TRANSPARENT, KC_AMPR,        KC_LCBR,        KC_RCBR,                                        KC_7,           DUAL_FUNC_5,    DUAL_FUNC_6,    DUAL_FUNC_7,    KC_ASTR,        KC_F12,         
     KC_TRANSPARENT, DUAL_FUNC_1,    DUAL_FUNC_2,    DUAL_FUNC_3,    DUAL_FUNC_4,    KC_RPRN,                                        KC_4,           KC_5,           KC_6,           TD(DANCE_2),    KC_SLASH,       KC_BSPC,        
     KC_TRANSPARENT, KC_DLR,         KC_PERC,        KC_CIRC,        KC_LBRC,        KC_RBRC,                                        KC_1,           KC_2,           KC_3,           KC_DOT,         KC_EQUAL,       KC_ENTER,       
                                                     KC_TRANSPARENT, KC_TRANSPARENT,                                 CW_TOGG,        KC_0
@@ -65,7 +66,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     RGB_TOG,        TOGGLE_LAYER_COLOR,RGB_MODE_FORWARD,RGB_SLD,        RGB_VAD,        RGB_VAI,                                        LCTL(KC_TAB),   KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, QK_BOOT,        
     KC_TRANSPARENT, KC_TRANSPARENT, KC_AUDIO_VOL_DOWN,KC_AUDIO_VOL_UP,KC_AUDIO_MUTE,  KC_TRANSPARENT,                                 KC_PAGE_UP,     LALT(KC_LEFT),  KC_UP,          LALT(KC_RIGHT), KC_TRANSPARENT, KC_TRANSPARENT, 
     TG(5),          KC_LEFT_CTRL,   KC_LEFT_ALT,    KC_LEFT_GUI,    KC_LEFT_SHIFT,  KC_TRANSPARENT,                                 KC_HOME,        KC_LEFT,        KC_DOWN,        KC_RIGHT,       KC_END,         KC_TRANSPARENT, 
-    MAC_LOCK,       KC_TRANSPARENT, KC_TRANSPARENT, HSV_0_255_255,  HSV_74_255_255, HSV_169_255_255,                                LCTL(LSFT(KC_TAB)),ST_MACRO_0,     ST_MACRO_1,     ST_MACRO_2,     KC_TRANSPARENT, LCTL(LSFT(KC_SPACE)),
+    MAC_LOCK,       KC_TRANSPARENT, KC_TRANSPARENT, HSV_0_255_255,  HSV_74_255_255, HSV_169_255_255,                                LCTL(LSFT(KC_TAB)),ST_MACRO_1,     ST_MACRO_2,     ST_MACRO_3,     KC_TRANSPARENT, LCTL(LSFT(KC_SPACE)),
                                                     TD(DANCE_3),    KC_ESCAPE,                                      KC_TRANSPARENT, KC_TRANSPARENT
   ),
   [3] = LAYOUT_voyager(
@@ -93,7 +94,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_LPRN,        KC_RPRN,        KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_LBRC,        KC_RBRC,        KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
-    KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 ST_MACRO_3,     KC_TRANSPARENT, KC_TRANSPARENT, ST_MACRO_4,     KC_TRANSPARENT, KC_TRANSPARENT, 
+    KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 ST_MACRO_4,     KC_TRANSPARENT, KC_TRANSPARENT, ST_MACRO_5,     KC_TRANSPARENT, KC_TRANSPARENT, 
                                                     KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT
   ),
   [7] = LAYOUT_voyager(
@@ -109,7 +110,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 const uint16_t PROGMEM combo0[] = { KC_LEFT, KC_DOWN, KC_RIGHT, COMBO_END};
 const uint16_t PROGMEM combo1[] = { MT(MOD_LSFT, KC_F), MT(MOD_RSFT, KC_J), COMBO_END};
 const uint16_t PROGMEM combo2[] = { LT(2, KC_ENTER), LT(1, KC_TAB), COMBO_END};
-const uint16_t PROGMEM combo3[] = { LT(6, KC_BSPC), LT(4, KC_SPACE), COMBO_END};
+const uint16_t PROGMEM combo3[] = { LT(4, KC_SPACE), KC_BSPC, COMBO_END};
 const uint16_t PROGMEM combo4[] = { KC_LCBR, KC_RCBR, COMBO_END};
 const uint16_t PROGMEM combo5[] = { KC_H, KC_G, COMBO_END};
 const uint16_t PROGMEM combo6[] = { MT(MOD_LGUI, KC_D), MT(MOD_RGUI, KC_K), COMBO_END};
@@ -123,11 +124,11 @@ combo_t key_combos[COMBO_COUNT] = {
     COMBO(combo1, CW_TOGG),
     COMBO(combo2, LCTL(KC_SPACE)),
     COMBO(combo3, RGUI(RSFT(KC_V))),
-    COMBO(combo4, ST_MACRO_5),
+    COMBO(combo4, ST_MACRO_6),
     COMBO(combo5, KC_CAPS),
     COMBO(combo6, LALT(LGUI(LCTL(LSFT(KC_SPACE))))),
     COMBO(combo7, KC_MINUS),
-    COMBO(combo8, ST_MACRO_6),
+    COMBO(combo8, ST_MACRO_7),
     COMBO(combo9, KC_LPRN),
     COMBO(combo10, KC_RPRN),
 };
@@ -579,35 +580,40 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     break;
     case ST_MACRO_0:
     if (record->event.pressed) {
-      SEND_STRING(SS_TAP(X_LBRC)SS_DELAY(100)  SS_TAP(X_RBRC)SS_DELAY(100)  SS_TAP(X_LEFT));
+      SEND_STRING(SS_RSFT(SS_TAP(X_1))SS_DELAY(100)  SS_TAP(X_EQUAL));
     }
     break;
     case ST_MACRO_1:
     if (record->event.pressed) {
-      SEND_STRING(SS_LSFT(SS_TAP(X_9))SS_DELAY(100)  SS_LSFT(SS_TAP(X_0))SS_DELAY(100)  SS_TAP(X_LEFT));
+      SEND_STRING(SS_TAP(X_LBRC)SS_DELAY(100)  SS_TAP(X_RBRC)SS_DELAY(100)  SS_TAP(X_LEFT));
     }
     break;
     case ST_MACRO_2:
     if (record->event.pressed) {
-      SEND_STRING(SS_LSFT(SS_TAP(X_LBRC))SS_DELAY(100)  SS_LSFT(SS_TAP(X_RBRC))SS_DELAY(100)  SS_TAP(X_LEFT));
+      SEND_STRING(SS_LSFT(SS_TAP(X_9))SS_DELAY(100)  SS_LSFT(SS_TAP(X_0))SS_DELAY(100)  SS_TAP(X_LEFT));
     }
     break;
     case ST_MACRO_3:
     if (record->event.pressed) {
-      SEND_STRING(SS_LSFT(SS_TAP(X_1))SS_DELAY(100)  SS_TAP(X_EQUAL));
+      SEND_STRING(SS_LSFT(SS_TAP(X_LBRC))SS_DELAY(100)  SS_LSFT(SS_TAP(X_RBRC))SS_DELAY(100)  SS_TAP(X_LEFT));
     }
     break;
     case ST_MACRO_4:
     if (record->event.pressed) {
-      SEND_STRING(SS_TAP(X_MINUS)SS_DELAY(100)  SS_LSFT(SS_TAP(X_DOT)));
+      SEND_STRING(SS_LSFT(SS_TAP(X_1))SS_DELAY(100)  SS_TAP(X_EQUAL));
     }
     break;
     case ST_MACRO_5:
     if (record->event.pressed) {
-      SEND_STRING(SS_LSFT(SS_TAP(X_9))SS_DELAY(100)  SS_LSFT(SS_TAP(X_0))SS_DELAY(100)  SS_TAP(X_SPACE)SS_DELAY(100)  SS_LSFT(SS_TAP(X_LBRC))SS_DELAY(100)  SS_LSFT(SS_TAP(X_RBRC)));
+      SEND_STRING(SS_TAP(X_MINUS)SS_DELAY(100)  SS_LSFT(SS_TAP(X_DOT)));
     }
     break;
     case ST_MACRO_6:
+    if (record->event.pressed) {
+      SEND_STRING(SS_LSFT(SS_TAP(X_9))SS_DELAY(100)  SS_LSFT(SS_TAP(X_0))SS_DELAY(100)  SS_TAP(X_SPACE)SS_DELAY(100)  SS_LSFT(SS_TAP(X_LBRC))SS_DELAY(100)  SS_LSFT(SS_TAP(X_RBRC)));
+    }
+    break;
+    case ST_MACRO_7:
     if (record->event.pressed) {
       SEND_STRING(SS_LGUI(SS_LSFT(SS_TAP(X_V)))SS_DELAY(100)  SS_TAP(X_V)SS_DELAY(100)  SS_TAP(X_ENTER));
     }
